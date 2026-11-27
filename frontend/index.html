@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuffmanZip | File Compression</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">H</div>
+            <span>Huffman<span class="highlight">Zip</span></span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#workspace">Workspace</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="algorithm-tag">DAA | Huffman Coding</div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <span class="eyebrow">LOSSLESS FILE COMPRESSION</span>
+
+            <h1>Compress Files <span class="highlight">Smarter.</span></h1>
+
+            <p>
+                Experience efficient file compression using the Huffman
+                Coding Greedy Algorithm. Reduce file size while preserving
+                your original data.
+            </p>
+
+            <a href="#workspace" class="primary-button">
+                Get Started →
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-card">
+                <div class="visual-icon">📦</div>
+                <h3>Huffman Compression</h3>
+                <p>Smart encoding using variable-length binary codes.</p>
+
+                <div class="visual-bar">
+                    <span></span>
+                </div>
+
+                <small>Efficient Data Encoding</small>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- WORKSPACE -->
+    <section class="workspace" id="workspace">
+
+        <div class="section-heading">
+            <span class="eyebrow">COMPRESSION WORKSPACE</span>
+            <h2>File Compression Tool</h2>
+            <p>Process any file type up to 300 MB. Some data cannot be made smaller with Huffman coding.</p>
+        </div>
+
+
+        <div class="workspace-grid">
+
+            <!-- LEFT PANEL -->
+            <div class="panel">
+
+                <h3>Upload Your File</h3>
+
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">📁</div>
+
+                    <h4>Drag & Drop Your File Here</h4>
+
+                    <p>Any file type · up to 300 MB · or browse your computer</p>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="browse-button"
+                        onclick="document.getElementById('fileInput').click()"
+                    >
+                        Choose File
+                    </button>
+
+                </div>
+
+
+                <!-- SELECTED FILE DETAILS -->
+                <div class="file-details" id="fileDetails">
+                    <div class="file-empty">No file selected</div>
+                </div>
+
+
+                <!-- OPERATION SELECTION -->
+                <h3 class="operation-heading">Select Operation</h3>
+
+                <div class="operation-options">
+
+                    <button
+                        type="button"
+                        id="compressBtn"
+                        class="operation-btn active"
+                    >
+                        Compress File
+                    </button>
+
+                    <button
+                        type="button"
+                        id="decompressBtn"
+                        class="operation-btn"
+                    >
+                        Decompress File
+                    </button>
+
+                </div>
+
+
+                <!-- PROCESS BUTTON -->
+                <button
+                    type="button"
+                    id="processBtn"
+                    class="process-button"
+                    disabled
+                >
+                    Compress File →
+                </button>
+
+
+                <!-- STATUS -->
+                <div
+                    id="statusMessage"
+                    class="status-message"
+                    aria-live="polite"
+                >
+                    Ready to process your file.
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PANEL: STATISTICS -->
+            <div class="panel stats-panel">
+
+                <div class="stats-heading">
+                    <div>
+                        <span class="eyebrow">LIVE ANALYSIS</span>
+                        <h3>Compression Statistics</h3>
+                    </div>
+
+                    <span class="live-indicator">● Live Results</span>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>Original Size</span>
+                    <strong id="originalSize">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Compressed Size</span>
+                    <strong id="compressedSize">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Compression Ratio</span>
+                    <strong id="compressionRatio">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Space Saved</span>
+                    <strong id="spaceSaved">—</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Execution Time</span>
+                    <strong id="executionTime">—</strong>
+                </div>
+
+
+                <!-- RESULT / DOWNLOAD AREA -->
+                <div
+                    id="result"
+                    class="result-placeholder"
+                    aria-live="polite"
+                >
+                    Your processed file will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <span class="eyebrow">ABOUT THE PROJECT</span>
+
+        <h2>How HuffmanZip Works</h2>
+
+        <p class="about-description">
+            HuffmanZip uses the Huffman Coding algorithm, a Greedy
+            Algorithm from Design and Analysis of Algorithms (DAA).
+            It assigns variable-length binary codes based on character
+            frequencies to perform lossless file compression.
+        </p>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <span>01</span>
+                <h3>Frequency Analysis</h3>
+                <p>
+                    Calculates the frequency of each byte in the uploaded file.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span>02</span>
+                <h3>Huffman Tree</h3>
+                <p>
+                    Builds a binary tree using a min-priority queue.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <span>03</span>
+                <h3>Encoding & Decoding</h3>
+                <p>
+                    Encodes files into binary data and restores the original
+                    content through decoding.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>HuffmanZip | File Compression Using Huffman Coding</p>
+        <p>Design and Analysis of Algorithms (DAA) Capstone Project</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

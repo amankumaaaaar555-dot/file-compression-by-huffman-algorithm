@@ -1,0 +1,2 @@
+Huffman coding is a greedy algorithm used for data compression.
+It uses a binary tree and priority queue to generate efficient codes.
